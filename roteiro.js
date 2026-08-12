@@ -55,6 +55,17 @@ const ROTEIRO = [
     texto:
       "Um dia comum, você não estava legal, ainda sim fomos todos juntos e foi incrível, ainda lembro do seu sorriso.",
     escolhas: [
+      { texto: "Continuar", proxima: "final", estilo: "principal" },
+    ],
+  },
+  {
+    id: "final",
+    foto: null,
+    data: null,
+    titulo: "Chegando em Hoje",
+    texto:
+      "Nem sempre lembramos o quão incrível é nossa vida e com você tudo é especial. Agora é com você, continue guardando nossa história",
+    escolhas: [
       // proxima: null encerra o jogo e leva pros marcos futuros (Fase 3)
       { texto: "Continuar", proxima: null, estilo: "principal" },
     ],

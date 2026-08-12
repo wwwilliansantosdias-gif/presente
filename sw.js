@@ -12,7 +12,7 @@
  * CACHE_NAME pra forçar a atualização do cache nos aparelhos.
  */
 
-const CACHE_NAME = "presente-v6";
+const CACHE_NAME = "presente-v7";
 
 const ARQUIVOS_DO_APP_SHELL = [
   "./",
