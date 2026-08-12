@@ -5,11 +5,6 @@
  * pelo app nem passa pelo IndexedDB. Só os "marcos futuros" (Fase 3) ficam
  * salvos no banco.
  *
- * TEXTO REAL AINDA NÃO FORNECIDO PRAS CENAS 2 E 3: os campos "titulo" e
- * "texto" delas estão com placeholders. Troque pelo texto de verdade antes
- * de entregar o presente. Os campos marcados com "// PREENCHER:" são os
- * que precisam de atenção.
- *
  * Cada cena tem:
  *   id       — identificador único da cena
  *   foto     — caminho da foto em fotos/ (ou null se a cena não tiver foto)
@@ -44,13 +39,10 @@ const ROTEIRO = [
   {
     id: "aniversario-thalya",
     foto: "fotos/02-aniversario-thalya.jpg",
-    // PREENCHER: selo de data real da Cena 2, se quiser mostrar.
-    data: null,
-    // PREENCHER: título real da Cena 2 — o aniversário da Thalya.
-    titulo: "[Placeholder — título da Cena 2]",
-    // PREENCHER: texto real da Cena 2 — o aniversário da Thalya.
+    data: "Julho de 2017",
+    titulo: "Aniversário de Thalya",
     texto:
-      "[Placeholder — Cena 2: aniversário da Thalya]\n\nEscreva aqui o texto dessa lembrança.",
+      "A festa que tanto esperávamos, 2 anos de Thalya, foi realmente marcante, meu amor.",
     escolhas: [
       { texto: "Continuar", proxima: "castelo-ratimbum", estilo: "principal" },
     ],
@@ -58,13 +50,10 @@ const ROTEIRO = [
   {
     id: "castelo-ratimbum",
     foto: "fotos/03-castelo-ratimbum.jpg",
-    // PREENCHER: selo de data real da Cena 3, se quiser mostrar.
-    data: null,
-    // PREENCHER: título real da Cena 3 (final) — o Castelo Ratimbum.
-    titulo: "[Placeholder — título da Cena 3]",
-    // PREENCHER: texto real da Cena 3 (final) — o Castelo Ratimbum.
+    data: "Outubro de 2017",
+    titulo: "Passeio Castelo Ratimbum",
     texto:
-      "[Placeholder — Cena 3: Castelo Ratimbum]\n\nEscreva aqui o texto final, o fechamento dessa cena.",
+      "Um dia comum, você não estava legal, ainda sim fomos todos juntos e foi incrível, ainda lembro do seu sorriso.",
     escolhas: [
       // proxima: null encerra o jogo e leva pros marcos futuros (Fase 3)
       { texto: "Continuar", proxima: null, estilo: "principal" },

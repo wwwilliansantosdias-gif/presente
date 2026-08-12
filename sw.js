@@ -12,7 +12,7 @@
  * CACHE_NAME pra forçar a atualização do cache nos aparelhos.
  */
 
-const CACHE_NAME = "presente-v4";
+const CACHE_NAME = "presente-v5";
 
 const ARQUIVOS_DO_APP_SHELL = [
   "./",
@@ -26,8 +26,17 @@ const ARQUIVOS_DO_APP_SHELL = [
 ];
 
 self.addEventListener("install", (evento) => {
+  // Usa cache:"reload" pra ignorar o cache HTTP do navegador durante a
+  // instalação — sem isso, o addAll podia reaproveitar uma resposta antiga
+  // já em cache e "cristalizar" um app shell desatualizado.
   evento.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ARQUIVOS_DO_APP_SHELL))
+    caches.open(CACHE_NAME).then((cache) =>
+      Promise.all(
+        ARQUIVOS_DO_APP_SHELL.map((url) =>
+          fetch(url, { cache: "reload" }).then((resposta) => cache.put(url, resposta))
+        )
+      )
+    )
   );
   self.skipWaiting();
 });
