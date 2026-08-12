@@ -1,0 +1,553 @@
+:root {
+  --fundo: #0e0c1a;
+  --ink-deep: #1b1830;
+  --ink-panel: #241f3d;
+  --ink-fundo-painel: #14112a;
+  --gold: #d4a857;
+  --gold-soft: #e7c886;
+  --cream: #f5efe6;
+  --cream-dim: #c9c2d8;
+  --line: rgba(245, 239, 230, 0.12);
+  --grad-painel: radial-gradient(120% 160% at 30% 0%, var(--ink-panel) 0%, var(--ink-deep) 60%, var(--ink-fundo-painel) 100%);
+  --fonte-titulo: "Fraunces", Georgia, "Iowan Old Style", serif;
+  --fonte-corpo: "Karla", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--fonte-corpo);
+  color: var(--cream);
+  background: var(--fundo);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--fonte-titulo);
+  font-weight: 500;
+  margin: 0;
+}
+
+#app {
+  max-width: 480px;
+  min-height: 100vh;
+  margin: 0 auto;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--grad-painel);
+}
+
+.oculto {
+  display: none !important;
+}
+
+.fase {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 24px;
+  min-height: 100vh;
+  text-align: center;
+}
+
+/* ---------- Botões ---------- */
+
+.botao {
+  font-family: var(--fonte-corpo);
+  border: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease, background 0.15s ease;
+}
+
+.botao:active {
+  transform: scale(0.97);
+}
+
+.botao--principal {
+  padding: 14px 40px;
+  border-radius: 999px;
+  border: 1px solid var(--gold);
+  color: var(--gold-soft);
+  font-family: var(--fonte-titulo);
+  font-style: italic;
+  background: transparent;
+}
+
+.botao--secundario {
+  padding: 14px 32px;
+  border-radius: 999px;
+  background: rgba(245, 239, 230, 0.03);
+  color: var(--cream-dim);
+  border: 1px solid var(--line);
+}
+
+.botao--texto {
+  background: transparent;
+  color: var(--cream-dim);
+  padding: 10px 16px;
+}
+
+.botao--tracejado {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px dashed var(--gold);
+  color: var(--gold-soft);
+  background: transparent;
+  text-align: center;
+}
+
+.botao--dourado-solido {
+  padding: 15px;
+  border-radius: 12px;
+  background: var(--gold);
+  color: var(--ink-deep);
+  font-weight: 700;
+  text-align: center;
+  border: none;
+}
+
+.botao--arquivo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.campo-arquivo-oculto {
+  display: none;
+}
+
+/* ---------- Fase 1: Capa ---------- */
+
+.fase--capa {
+  position: relative;
+  overflow: hidden;
+}
+
+.capa__glow {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  background: radial-gradient(circle, rgba(212, 168, 87, 0.35) 0%, rgba(212, 168, 87, 0) 70%);
+  top: 38%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  filter: blur(2px);
+  animation: pulso-dourado 4s ease-in-out infinite;
+  z-index: 0;
+  pointer-events: none;
+}
+
+@keyframes pulso-dourado {
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+}
+
+.capa__conteudo {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.capa__titulo {
+  font-style: italic;
+  font-weight: 400;
+  font-size: 2.4rem;
+  color: var(--cream);
+  margin: 0 0 14px;
+  cursor: default;
+  user-select: none;
+}
+
+.capa__frase {
+  font-family: var(--fonte-titulo);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.15rem;
+  line-height: 1.5;
+  color: var(--cream);
+  max-width: 30ch;
+  margin: 0 0 8px;
+}
+
+.capa__contador {
+  display: flex;
+  gap: 14px;
+  margin: 32px 0 12px;
+}
+
+.contador__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 52px;
+}
+
+.contador__numero {
+  font-family: var(--fonte-titulo);
+  font-weight: 500;
+  font-size: 1.9rem;
+  color: var(--gold-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.contador__rotulo {
+  font-size: 0.6rem;
+  color: var(--cream-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-top: 4px;
+}
+
+.capa__desde {
+  color: var(--cream-dim);
+  font-size: 0.85rem;
+  margin: 0 0 40px;
+}
+
+/* ---------- Fase 2: Jogo narrativo ---------- */
+
+.fase--jogo {
+  align-items: stretch;
+  justify-content: flex-start;
+  padding: 0 0 32px;
+}
+
+.cena {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 22px;
+}
+
+.cena__foto-container {
+  width: 100%;
+  height: 44vh;
+  min-height: 260px;
+  border-radius: 0 0 20px 20px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.cena__foto {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  position: absolute;
+  inset: 0;
+}
+
+.cena__foto-container.sem-imagem {
+  background:
+    linear-gradient(180deg, rgba(27, 24, 48, 0) 60%, var(--ink-deep) 100%),
+    repeating-linear-gradient(135deg, #3a3158, #3a3158 12px, #35294e 12px, #35294e 24px);
+}
+
+.cena__foto-container.sem-imagem::before {
+  content: "🖼";
+  font-size: 2rem;
+  opacity: 0.3;
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.cena__foto-container.sem-imagem .cena__foto {
+  display: none;
+}
+
+.cena__selo-data {
+  position: relative;
+  z-index: 1;
+  margin: 16px;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+  background: rgba(12, 10, 23, 0.55);
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+.cena__progresso {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.cena__progresso .ponto {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--line);
+  transition: all 0.2s ease;
+}
+
+.cena__progresso .ponto.ativo {
+  width: 18px;
+  border-radius: 3px;
+  background: var(--gold);
+}
+
+.cena__corpo {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 0 24px;
+  text-align: left;
+}
+
+.cena__titulo {
+  font-weight: 500;
+  font-size: 1.15rem;
+  color: var(--cream);
+}
+
+.cena__texto {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  white-space: pre-line;
+  color: var(--cream-dim);
+  margin: 0;
+}
+
+.cena__escolhas {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  margin-top: 4px;
+}
+
+.cena__escolha {
+  width: 100%;
+  text-align: left;
+  padding: 13px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: rgba(245, 239, 230, 0.03);
+  color: var(--cream);
+  font-family: var(--fonte-corpo);
+  font-size: 0.95rem;
+}
+
+.cena__escolha--principal {
+  border-color: var(--gold);
+  color: var(--gold-soft);
+}
+
+/* ---------- Fase 3: Marcos ---------- */
+
+.fase--marcos {
+  justify-content: flex-start;
+  padding-top: 56px;
+}
+
+.marcos__eyebrow {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+  margin: 0 0 8px;
+}
+
+.marcos__titulo {
+  font-weight: 500;
+  font-size: 1.3rem;
+  color: var(--cream);
+  margin: 0 0 28px;
+}
+
+.marcos__lista {
+  list-style: none;
+  margin: 0 0 28px;
+  padding: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.marco {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 14px;
+  background: rgba(245, 239, 230, 0.04);
+  border: 1px solid var(--line);
+  text-align: left;
+}
+
+.marco--bloqueado {
+  opacity: 0.55;
+}
+
+.marco__selo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  font-size: 0.9rem;
+}
+
+.marco--desbloqueado .marco__selo {
+  background: rgba(212, 168, 87, 0.18);
+  color: var(--gold-soft);
+}
+
+.marco--bloqueado .marco__selo {
+  background: rgba(245, 239, 230, 0.06);
+  color: var(--cream-dim);
+}
+
+.marco__corpo {
+  flex: 1;
+  min-width: 0;
+}
+
+.marco__data {
+  font-size: 0.65rem;
+  color: var(--cream-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0 0 4px;
+}
+
+.marco__texto {
+  margin: 0;
+  line-height: 1.5;
+  white-space: pre-line;
+  font-size: 0.85rem;
+  color: var(--cream);
+}
+
+.marco--bloqueado .marco__texto {
+  letter-spacing: 0.15em;
+}
+
+.marco__foto {
+  width: 100%;
+  border-radius: 10px;
+  margin-top: 10px;
+  display: block;
+}
+
+.marcos__vazio {
+  color: var(--cream-dim);
+  font-size: 0.9rem;
+}
+
+/* ---------- Sobreposições (formulário de marco / backup) ---------- */
+
+.sobreposicao {
+  position: fixed;
+  inset: 0;
+  background: rgba(14, 12, 26, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 10;
+}
+
+.sobreposicao__caixa {
+  background: var(--grad-painel);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 24px;
+  width: 100%;
+  max-width: 420px;
+  text-align: left;
+}
+
+.sobreposicao__caixa h3 {
+  font-size: 1.15rem;
+  color: var(--cream);
+  margin: 0 0 16px;
+}
+
+.sobreposicao__acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.sobreposicao__acoes--coluna {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.campo__rotulo {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+}
+
+.campo input,
+.campo textarea {
+  font-family: var(--fonte-corpo);
+  font-size: 1rem;
+  color: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+  background: rgba(245, 239, 230, 0.03);
+  resize: vertical;
+}
+
+.campo input::placeholder,
+.campo textarea::placeholder {
+  color: var(--cream-dim);
+}
+
+.backup__aviso {
+  font-size: 0.85rem;
+  color: var(--cream-dim);
+  margin: 0 0 18px;
+}

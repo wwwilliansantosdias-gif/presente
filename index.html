@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Presente</title>
+  <meta name="description" content="Um presente só seu." />
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0e0c1a" />
+  <link rel="icon" href="icons/icon.svg" />
+  <link rel="apple-touch-icon" href="icons/icon.svg" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Presente" />
+
+  <!-- Tipografia -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,400;1,9..144,600&family=Karla:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- Fase 1: Capa -->
+    <section id="fase-capa" class="fase fase--capa">
+      <div class="capa__glow" aria-hidden="true"></div>
+
+      <div class="capa__conteudo">
+        <h1 id="capa-titulo" class="capa__titulo">Presente</h1>
+
+        <p class="capa__frase">Somente ao seu lado a vida fez sentido</p>
+
+        <div class="capa__contador" aria-live="polite">
+          <div class="contador__item">
+            <span id="contador-dias" class="contador__numero">0</span>
+            <span class="contador__rotulo">dias</span>
+          </div>
+          <div class="contador__item">
+            <span id="contador-horas" class="contador__numero">0</span>
+            <span class="contador__rotulo">horas</span>
+          </div>
+          <div class="contador__item">
+            <span id="contador-minutos" class="contador__numero">0</span>
+            <span class="contador__rotulo">min</span>
+          </div>
+          <div class="contador__item">
+            <span id="contador-segundos" class="contador__numero">0</span>
+            <span class="contador__rotulo">seg</span>
+          </div>
+        </div>
+        <p class="capa__desde">juntos desde 25/09/2014</p>
+
+        <button id="botao-vida" class="botao botao--principal">Vida</button>
+      </div>
+    </section>
+
+    <!-- Fase 2: Jogo narrativo -->
+    <section id="fase-jogo" class="fase fase--jogo oculto">
+      <div class="cena">
+        <div id="cena-foto-container" class="cena__foto-container">
+          <img id="cena-foto" class="cena__foto" alt="" />
+          <span id="cena-selo-data" class="cena__selo-data oculto"></span>
+        </div>
+
+        <div id="cena-progresso" class="cena__progresso"></div>
+
+        <div class="cena__corpo">
+          <h2 id="cena-titulo" class="cena__titulo"></h2>
+          <p id="cena-texto" class="cena__texto"></p>
+          <div id="cena-escolhas" class="cena__escolhas"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fase 3: Marcos futuros -->
+    <section id="fase-marcos" class="fase fase--marcos oculto">
+      <p class="marcos__eyebrow">A partir de hoje</p>
+      <h2 class="marcos__titulo">Marcos</h2>
+      <ul id="marcos-lista" class="marcos__lista"></ul>
+      <button id="botao-novo-marco" class="botao botao--tracejado">+ Adicionar um marco</button>
+    </section>
+
+    <!-- Formulário de novo marco -->
+    <div id="marco-formulario" class="sobreposicao oculto">
+      <div class="sobreposicao__caixa">
+        <h3>Novo marco</h3>
+        <label class="campo">
+          <span class="campo__rotulo">Data</span>
+          <input id="marco-data" type="date" />
+        </label>
+        <label class="campo">
+          <span class="campo__rotulo">Texto</span>
+          <textarea id="marco-texto" rows="4"></textarea>
+        </label>
+        <label class="campo">
+          <span class="campo__rotulo">Foto (opcional)</span>
+          <input id="marco-foto" type="file" accept="image/*" />
+        </label>
+        <div class="sobreposicao__acoes">
+          <button id="marco-cancelar" class="botao botao--texto">Cancelar</button>
+          <button id="marco-salvar" class="botao botao--dourado-solido">Guardar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fase 4: Backup (acesso escondido) -->
+    <div id="fase-backup" class="sobreposicao oculto">
+      <div class="sobreposicao__caixa">
+        <h3>Backup</h3>
+        <p class="backup__aviso">Exporta ou restaura tudo o que está salvo neste aparelho.</p>
+        <div class="sobreposicao__acoes sobreposicao__acoes--coluna">
+          <button id="backup-exportar" class="botao botao--secundario">Exportar (.json)</button>
+          <label class="botao botao--secundario botao--arquivo">
+            Importar (.json)
+            <input id="backup-importar" type="file" accept="application/json" class="campo-arquivo-oculto" />
+          </label>
+        </div>
+        <button id="backup-fechar" class="botao botao--texto">Fechar</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="roteiro.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
