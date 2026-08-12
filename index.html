@@ -63,6 +63,7 @@
 
     <!-- Fase 2: Jogo narrativo -->
     <section id="fase-jogo" class="fase fase--jogo oculto">
+      <button id="botao-reiniciar-jogo" class="botao botao--texto cena__reiniciar">↺ Reiniciar jogo</button>
       <div class="cena">
         <div id="cena-foto-container" class="cena__foto-container">
           <img id="cena-foto" class="cena__foto" alt="" />
@@ -79,18 +80,28 @@
       </div>
     </section>
 
-    <!-- Fase 3: Marcos futuros -->
+    <!-- Fase 3: Momentos incríveis -->
     <section id="fase-marcos" class="fase fase--marcos oculto">
+      <button id="botao-ver-historia" class="marcos__acesso-historia">✦ Ver nossa história</button>
       <p class="marcos__eyebrow">A partir de hoje</p>
-      <h2 class="marcos__titulo">Marcos</h2>
+      <h2 class="marcos__titulo">Momentos incríveis</h2>
       <ul id="marcos-lista" class="marcos__lista"></ul>
-      <button id="botao-novo-marco" class="botao botao--tracejado">+ Adicionar um marco</button>
+      <button id="botao-novo-marco" class="botao botao--tracejado">+ Adicionar um momento</button>
     </section>
+
+    <!-- Nova tela: Ver nossa história (rolagem única, sem interação) -->
+    <section id="fase-historia" class="fase fase--historia oculto">
+      <button id="historia-voltar" class="botao botao--texto historia__voltar">‹ Voltar</button>
+      <p class="marcos__eyebrow">Do início até aqui</p>
+      <h2 class="marcos__titulo">Nossa história</h2>
+      <div id="historia-lista" class="historia__lista"></div>
+    </section>
+    <audio id="historia-audio" src="audio/trilha-historia.mp3" loop preload="none"></audio>
 
     <!-- Formulário de novo marco -->
     <div id="marco-formulario" class="sobreposicao oculto">
       <div class="sobreposicao__caixa">
-        <h3>Novo marco</h3>
+        <h3>Novo momento</h3>
         <label class="campo">
           <span class="campo__rotulo">Data</span>
           <input id="marco-data" type="date" />

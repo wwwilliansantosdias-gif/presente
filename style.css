@@ -237,6 +237,18 @@ h3 {
   align-items: stretch;
   justify-content: flex-start;
   padding: 0 0 32px;
+  position: relative;
+}
+
+.cena__reiniciar {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  font-size: 0.72rem;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(14, 12, 26, 0.55);
 }
 
 .cena {
@@ -372,6 +384,21 @@ h3 {
 .fase--marcos {
   justify-content: flex-start;
   padding-top: 56px;
+}
+
+.marcos__acesso-historia {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  color: var(--gold-soft);
+  font-family: var(--fonte-titulo);
+  font-style: italic;
+  font-size: 0.95rem;
+  padding: 0;
+  margin: 0 0 24px;
+  cursor: pointer;
 }
 
 .marcos__eyebrow {
@@ -550,4 +577,43 @@ h3 {
   font-size: 0.85rem;
   color: var(--cream-dim);
   margin: 0 0 18px;
+}
+
+/* ---------- Nova tela: Ver nossa história ---------- */
+
+.fase--historia {
+  justify-content: flex-start;
+  align-items: stretch;
+  padding-top: 56px;
+}
+
+.fase--historia .marcos__eyebrow,
+.fase--historia .marcos__titulo {
+  text-align: center;
+}
+
+.historia__voltar {
+  align-self: flex-start;
+  margin: -8px 0 20px -8px;
+}
+
+.historia__lista {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.historia__item {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.historia__item .cena__foto-container {
+  height: auto;
+  aspect-ratio: 4 / 3;
+  min-height: 0;
+  border-radius: 20px;
 }

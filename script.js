@@ -260,7 +260,7 @@ async function renderMarcos() {
   if (marcos.length === 0) {
     const vazio = document.createElement("li");
     vazio.className = "marcos__vazio";
-    vazio.textContent = "Nenhum marco por aqui ainda.";
+    vazio.textContent = "Nenhum momento por aqui ainda.";
     lista.appendChild(vazio);
     return;
   }
@@ -322,7 +322,7 @@ async function salvarNovoMarco() {
   const arquivoFoto = document.getElementById("marco-foto").files[0];
 
   if (!data || !texto) {
-    alert("Preencha a data e o texto do marco.");
+    alert("Preencha a data e o texto do momento.");
     return;
   }
 
@@ -341,6 +341,89 @@ async function salvarNovoMarco() {
 
   fecharSobreposicao("marco-formulario");
   await renderMarcos();
+}
+
+/* ================= Nova tela: Ver nossa história ================= */
+
+function criarBlocoFoto(foto, dataLabel, altTexto) {
+  const container = document.createElement("div");
+  container.className = "cena__foto-container";
+
+  const img = document.createElement("img");
+  img.className = "cena__foto";
+  img.alt = altTexto || "";
+  container.appendChild(img);
+
+  if (foto) {
+    img.onerror = () => container.classList.add("sem-imagem");
+    img.src = foto;
+  } else {
+    container.classList.add("sem-imagem");
+  }
+
+  if (dataLabel) {
+    const selo = document.createElement("span");
+    selo.className = "cena__selo-data";
+    selo.textContent = dataLabel;
+    container.appendChild(selo);
+  }
+
+  return container;
+}
+
+async function renderHistoria() {
+  const lista = document.getElementById("historia-lista");
+  lista.innerHTML = "";
+
+  ROTEIRO.forEach((cena) => {
+    const item = document.createElement("div");
+    item.className = "historia__item";
+    item.appendChild(criarBlocoFoto(cena.foto, cena.data, cena.titulo));
+
+    const titulo = document.createElement("h3");
+    titulo.className = "cena__titulo";
+    titulo.textContent = cena.titulo;
+    item.appendChild(titulo);
+
+    const texto = document.createElement("p");
+    texto.className = "cena__texto";
+    texto.textContent = cena.texto;
+    item.appendChild(texto);
+
+    lista.appendChild(item);
+  });
+
+  const marcos = await listarMarcos();
+  const hoje = hojeISO();
+  const desbloqueados = marcos
+    .filter((marco) => marco.data <= hoje)
+    .sort((a, b) => (a.data < b.data ? -1 : a.data > b.data ? 1 : 0));
+
+  desbloqueados.forEach((marco) => {
+    const item = document.createElement("div");
+    item.className = "historia__item";
+    item.appendChild(criarBlocoFoto(marco.foto, formatarDataBR(marco.data), ""));
+
+    const texto = document.createElement("p");
+    texto.className = "cena__texto";
+    texto.textContent = marco.texto;
+    item.appendChild(texto);
+
+    lista.appendChild(item);
+  });
+}
+
+function tocarMusicaHistoria() {
+  const audio = document.getElementById("historia-audio");
+  audio.currentTime = 0;
+  audio.volume = 0.6;
+  audio.play().catch(() => {});
+}
+
+function pararMusicaHistoria() {
+  const audio = document.getElementById("historia-audio");
+  audio.pause();
+  audio.currentTime = 0;
 }
 
 /* ================= Fase 4: Backup ================= */
@@ -425,6 +508,22 @@ document.addEventListener("DOMContentLoaded", async () => {
     fecharSobreposicao("marco-formulario");
   });
   document.getElementById("marco-salvar").addEventListener("click", salvarNovoMarco);
+
+  document.getElementById("botao-reiniciar-jogo").addEventListener("click", () => {
+    iniciarJogo();
+  });
+
+  document.getElementById("botao-ver-historia").addEventListener("click", async () => {
+    // Toca a música já aqui, sincronamente no clique, pra não esbarrar no
+    // bloqueio de autoplay do navegador (que exige um gesto do usuário).
+    tocarMusicaHistoria();
+    await renderHistoria();
+    trocarFase("fase-historia");
+  });
+  document.getElementById("historia-voltar").addEventListener("click", () => {
+    pararMusicaHistoria();
+    trocarFase("fase-marcos");
+  });
 
   document.getElementById("backup-exportar").addEventListener("click", exportarBackup);
   document.getElementById("backup-importar").addEventListener("change", (evento) => {
